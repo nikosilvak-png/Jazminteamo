@@ -1,0 +1,377 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .wrap {
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .particles-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    opacity: 0;
+    user-select: none;
+    line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { opacity:0; transform: translateY(-30px) translateX(0) rotate(0deg); }
+    8%   { opacity:1; }
+    50%  { transform: translateY(280px) translateX(18px) rotate(140deg); }
+    92%  { opacity:0.7; }
+    100% { opacity:0; transform: translateY(580px) translateX(-8px) rotate(280deg); }
+  }
+  @keyframes drift {
+    0%   { opacity:0; transform: translateY(-30px) translateX(0) rotate(0deg); }
+    8%   { opacity:1; }
+    30%  { transform: translateY(160px) translateX(22px) rotate(50deg); }
+    65%  { transform: translateY(350px) translateX(-18px) rotate(130deg); }
+    92%  { opacity:0.6; }
+    100% { opacity:0; transform: translateY(580px) translateX(5px) rotate(220deg); }
+  }
+  @keyframes rise {
+    0%   { opacity:0; transform: translateY(580px) translateX(0) rotate(0deg); }
+    8%   { opacity:1; }
+    50%  { transform: translateY(280px) translateX(-14px) rotate(-80deg); }
+    92%  { opacity:0.5; }
+    100% { opacity:0; transform: translateY(-30px) translateX(6px) rotate(-180deg); }
+  }
+  @keyframes glow {
+    0%   { opacity:0; transform: translateY(-20px) translateX(0) scale(1); }
+    10%  { opacity:1; }
+    50%  { transform: translateY(290px) translateX(10px) scale(1.1); }
+    90%  { opacity:0.6; }
+    100% { opacity:0; transform: translateY(580px) translateX(-6px) scale(0.9); }
+  }
+
+  .floor-deco {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 0.5rem;
+    pointer-events: none;
+  }
+
+  .floor-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .floor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+  }
+
+  .floor-items {
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .season-label {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 0.4rem;
+  }
+
+  .eyebrow {
+    font-size: 15px;
+    font-style: italic;
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  .timer-grid {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.2rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .unit-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 70px;
+  }
+
+  .unit-num {
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .unit-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-top: 0.35rem;
+    font-weight: 400;
+  }
+
+  .sep {
+    font-size: 40px;
+    font-weight: 300;
+    padding-bottom: 16px;
+    opacity: 0.35;
+    line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    margin: 0 auto 1.6rem;
+  }
+
+  .footer-msg {
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 300;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+
+  .heart-deco {
+    font-size: 13px;
+    margin: 0 0.4rem;
+    opacity: 0.8;
+  }
+</style>
+
+<div class="wrap" id="wrap">
+  <div class="particles-bg" id="particles"></div>
+
+  <p class="season-label" id="season-label"></p>
+  <p class="eyebrow" id="eyebrow">te sigof amandok desde</p>
+
+  <div class="timer-grid" id="timer-grid">
+    <div class="unit-block">
+      <span class="unit-num" id="d">00</span>
+      <span class="unit-label">días</span>
+    </div>
+    <div class="sep" id="sep1">·</div>
+    <div class="unit-block">
+      <span class="unit-num" id="h">00</span>
+      <span class="unit-label">horas</span>
+    </div>
+    <div class="sep" id="sep2">·</div>
+    <div class="unit-block">
+      <span class="unit-num" id="m">00</span>
+      <span class="unit-label">minutos</span>
+    </div>
+    <div class="sep" id="sep3">·</div>
+    <div class="unit-block">
+      <span class="unit-num" id="s">00</span>
+      <span class="unit-label">segundos</span>
+    </div>
+  </div>
+
+  <div class="divider" id="divider"></div>
+
+  <p class="footer-msg" id="footer-msg">
+    <span class="heart-deco" id="h1">♡</span>
+    y cadak unof cuanta
+    <span class="heart-deco" id="h2">♡</span>
+  </p>
+
+  <div class="floor-deco" id="floor-deco"></div>
+</div>
+
+<script>
+  const start = new Date('2026-05-17T22:47:00');
+  function pad(n) { return String(n).padStart(2,'0'); }
+  function tick() {
+    const now = new Date();
+    let diff = Math.floor((now - start) / 1000);
+    if (diff < 0) diff = 0;
+    document.getElementById('d').textContent = pad(Math.floor(diff / 86400));
+    document.getElementById('h').textContent = pad(Math.floor((diff % 86400) / 3600));
+    document.getElementById('m').textContent = pad(Math.floor((diff % 3600) / 60));
+    document.getElementById('s').textContent = pad(diff % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  const month = new Date().getMonth() + 1;
+
+  const seasons = {
+    otono: {
+      label: 'otoño',
+      anim: 'fall',
+      numColor: '#8B4513',
+      eyebrowColor: '#a0522d',
+      dividerColor: '#c8854a',
+      heartColor: '#c8603a',
+      sepColor: '#b87040',
+      particles: [
+        { ch: '·', color: '#d2691e', size: [10,16] },
+        { ch: '−', color: '#cd853f', size: [12,18] },
+        { ch: 'o', color: '#c8a060', size: [9,14], italic: true },
+        { ch: '~', color: '#b87a3a', size: [11,17] },
+        { ch: ',', color: '#d4904a', size: [13,19] },
+      ],
+      count: 32,
+      floor: [
+        { items: '· · ·  , ,', name: 'jazmín', nameColor: '#a0522d' },
+        { items: '− · , · −', name: 'jazmín', nameColor: '#a0522d' },
+        { items: ', , · · ,', name: 'jazmín', nameColor: '#a0522d' },
+      ]
+    },
+    invierno: {
+      label: 'invierno',
+      anim: 'drift',
+      numColor: '#3a6080',
+      eyebrowColor: '#4a7898',
+      dividerColor: '#7aaac8',
+      heartColor: '#7090c0',
+      sepColor: '#5a88b0',
+      particles: [
+        { ch: '·', color: '#a8c8e8', size: [8,14] },
+        { ch: '×', color: '#c0d8f0', size: [10,16] },
+        { ch: '+', color: '#b8d0e8', size: [9,15] },
+        { ch: '∙', color: '#90b8d8', size: [11,17] },
+        { ch: '*', color: '#d0e8f8', size: [10,16] },
+      ],
+      count: 40,
+      floor: [
+        { items: '· × · × ·', name: 'jazmín', nameColor: '#5a88b0' },
+        { items: '× · + · ×', name: 'jazmín', nameColor: '#5a88b0' },
+        { items: '· + × · +', name: 'jazmín', nameColor: '#5a88b0' },
+      ]
+    },
+    primavera: {
+      label: 'primavera',
+      anim: 'rise',
+      numColor: '#5a7a3a',
+      eyebrowColor: '#6a8a4a',
+      dividerColor: '#90b870',
+      heartColor: '#d07090',
+      sepColor: '#7ab060',
+      particles: [
+        { ch: '°', color: '#f4a0b8', size: [10,16] },
+        { ch: '·', color: '#90c870', size: [9,14] },
+        { ch: '~', color: '#c8e890', size: [11,17] },
+        { ch: '∘', color: '#f0b8c8', size: [10,15] },
+        { ch: '—', color: '#a8d880', size: [12,18] },
+      ],
+      count: 30,
+      floor: [
+        { items: '° · ° ~ °', name: 'jazmín', nameColor: '#d07090' },
+        { items: '~ ° · ° ~', name: 'jazmín', nameColor: '#d07090' },
+        { items: '° ~ · ~ °', name: 'jazmín', nameColor: '#d07090' },
+      ]
+    },
+    verano: {
+      label: 'verano',
+      anim: 'glow',
+      numColor: '#8a5a10',
+      eyebrowColor: '#a06820',
+      dividerColor: '#d4a040',
+      heartColor: '#d08030',
+      sepColor: '#c09030',
+      particles: [
+        { ch: '·', color: '#f0c840', size: [9,15] },
+        { ch: '—', color: '#f8d860', size: [11,17] },
+        { ch: '´', color: '#f4c030', size: [10,16] },
+        { ch: '`', color: '#e8b820', size: [10,15] },
+        { ch: '°', color: '#fce880', size: [12,18] },
+      ],
+      count: 28,
+      floor: [
+        { items: '— · — ° —', name: 'jazmín', nameColor: '#c08020' },
+        { items: '° — · — °', name: 'jazmín', nameColor: '#c08020' },
+        { items: '— ° · ° —', name: 'jazmín', nameColor: '#c08020' },
+      ]
+    }
+  };
+
+  let s;
+  if (month >= 3 && month <= 5) s = seasons.otono;
+  else if (month >= 6 && month <= 8) s = seasons.invierno;
+  else if (month >= 9 && month <= 11) s = seasons.primavera;
+  else s = seasons.verano;
+
+  document.getElementById('season-label').textContent = s.label;
+  document.getElementById('season-label').style.color = s.eyebrowColor;
+  document.getElementById('eyebrow').style.color = s.eyebrowColor;
+  document.getElementById('divider').style.background = s.dividerColor;
+  document.getElementById('h1').style.color = s.heartColor;
+  document.getElementById('h2').style.color = s.heartColor;
+  document.getElementById('footer-msg').style.color = s.eyebrowColor;
+  ['sep1','sep2','sep3'].forEach(id => {
+    document.getElementById(id).style.color = s.sepColor;
+  });
+  ['d','h','m','s'].forEach(id => {
+    document.getElementById(id).style.color = s.numColor;
+  });
+
+  // partículas
+  const container = document.getElementById('particles');
+  for (let i = 0; i < s.count; i++) {
+    const def = s.particles[Math.floor(Math.random() * s.particles.length)];
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.textContent = def.ch;
+    p.style.left = (Math.random() * 98) + '%';
+    p.style.animationName = s.anim;
+    p.style.animationDuration = (7 + Math.random() * 11) + 's';
+    p.style.animationDelay = (Math.random() * 16) + 's';
+    p.style.fontSize = (def.size[0] + Math.random() * (def.size[1] - def.size[0])) + 'px';
+    p.style.color = def.color;
+    if (def.italic) p.style.fontStyle = 'italic';
+    container.appendChild(p);
+  }
+
+  // piso
+  const floor = document.getElementById('floor-deco');
+  s.floor.forEach(group => {
+    const g = document.createElement('div');
+    g.className = 'floor-group';
+    const name = document.createElement('span');
+    name.className = 'floor-name';
+    name.textContent = group.name;
+    name.style.color = group.nameColor;
+    const items = document.createElement('span');
+    items.className = 'floor-items';
+    items.textContent = group.items;
+    items.style.color = s.dividerColor;
+    g.appendChild(name);
+    g.appendChild(items);
+    floor.appendChild(g);
+  });
+</script>
